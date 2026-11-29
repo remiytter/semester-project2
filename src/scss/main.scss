@@ -1,5 +1,100 @@
-@use "bootstrap/scss/bootstrap";
+@use "bootstrap/scss/bootstrap" with (
+  $primary: #2023d8,
+  $secondary: #5d5c76,
+  $body-bg: #d9d9d9,
+  $body-color: #090660,
+  $font-family-sans-serif: ("Inter", sans-serif),
+  $border-radius: 0.5rem,
+  $input-bg: #ffffff,
+  $input-color: #090660,
+  $input-border-color: #5d5c76,
+  $card-bg: #ffffff,
+  $card-border-color: #090660
+);
 
 body {
-  background-color: #f5f5f5;
+  min-width: 320px;
+}
+
+.site-header {
+  background-color: #b1b2ef;
+}
+
+.site-header .navbar {
+  min-height: 100px;
+
+  --bs-navbar-color: #2023d8;
+  --bs-navbar-hover-color: #090660;
+  --bs-navbar-active-color: #090660;
+}
+
+.navbar-brand {
+  color: #090660;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 700;
+
+  &:hover,
+  &:focus {
+    color: #090660;
+  }
+
+  span {
+    color: #2023d8;
+  }
+}
+
+.nav-link {
+  font-weight: 600;
+}
+
+.nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.navbar-toggler {
+  border-color: #090660;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #090660;
+  outline-offset: 4px;
+}
+
+.page-container {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+.page-title {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.auction-controls {
+  max-width: 720px;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+  color: #090660;
+  background-color: #FFFFFF;
+  border-color: #5D5C76;
+
+  &:focus {
+    color: #090660;
+    background-color: #FFFFFF;
+    border-color: #2023D8;
+    outline: 2px solid #2023D8;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }

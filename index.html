@@ -3,16 +3,130 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StudentAuction</title>
+    <meta
+      name="description"
+      content="Explore student auctions and bid on items with virtual credits."
+    />
+    <title>StudentAuction | Browse auctions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <script type="module" src="/src/js/main.js"></script>
   </head>
+
   <body>
-    <main class="container py-5">
-      <h1>StudentAuction</h1>
-      <p class="lead">This is a test paragraph</p>
-      <button class="btn btn-primary" type="button">
-        Button
-      </button>
+    <a
+      class="visually-hidden-focusable d-inline-block p-3"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-3 px-lg-4">
+          <a class="navbar-brand" href="%BASE_URL%">
+            Student<span>Auction</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-navigation"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="main-navigation">
+            <ul class="navbar-nav ms-auto gap-lg-4">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="%BASE_URL%"
+                  aria-current="page"
+                >
+                  Browse auctions
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%faq.html">
+                  FAQ
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%login.html">
+                  Log in
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%register.html">
+                  Register
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-container" tabindex="-1">
+      <h1 class="page-title text-center">Explore auctions</h1>
+
+      <div class="auction-controls mx-auto mb-5">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-8">
+            <label for="search" class="form-label">Search auctions</label>
+            <input
+              class="form-control"
+              type="search"
+              id="search"
+              name="search"
+              placeholder="Search by title or description..."
+            />
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label for="status-filter" class="form-label">Auction status</label>
+            <select
+              class="form-select"
+              id="status-filter"
+              name="status"
+            >
+              <option value="active">Active auctions</option>
+              <option value="all">All auctions</option>
+              <option value="ended">Ended auctions</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <section aria-label="Auction listings">
+        <p id="listings-message" role="status"></p>
+
+        <div
+          id="listings"
+          class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+        ></div>
+      </section>
     </main>
   </body>
 </html>
