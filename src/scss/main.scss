@@ -98,3 +98,66 @@ button:focus-visible {
     box-shadow: none;
   }
 }
+
+.listing-card {
+  overflow: hidden;
+  border-color: #090660;
+}
+
+.listing-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #090660;
+}
+
+.listing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-placeholder {
+  padding: 1rem;
+  color: #5D5C76;
+  text-align: center;
+}
+
+.listing-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.listing-link {
+  color: #090660;
+  text-decoration: none;
+
+  &:hover {
+    color: #2023D8;
+    text-decoration: underline;
+  }
+}
+
+.listing-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: #5D5C76;
+}
+
+.listing-deadline {
+  color: #5D5C76;
+  font-size: 0.875rem;
+}
+
+.listing-bid {
+  color: #2023D8;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
