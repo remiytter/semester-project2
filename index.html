@@ -91,9 +91,9 @@
     <main id="main-content" class="page-container" tabindex="-1">
       <h1 class="page-title text-center">Explore auctions</h1>
 
-      <div class="auction-controls mx-auto mb-5">
+      <form id="search-form" class="auction-controls mx-auto mb-5">
         <div class="row g-3 align-items-end">
-          <div class="col-12 col-md-8">
+          <div class="col-12 col-md-7">
             <label for="search" class="form-label">Search auctions</label>
             <input
               class="form-control"
@@ -104,20 +104,21 @@
             />
           </div>
 
-          <div class="col-12 col-md-4">
+          <div class="col-8 col-md-3">
             <label for="status-filter" class="form-label">Auction status</label>
-            <select
-              class="form-select"
-              id="status-filter"
-              name="status"
-            >
+            <select class="form-select" id="status-filter" name="status">
               <option value="active">Active auctions</option>
               <option value="all">All auctions</option>
-              <option value="ended">Ended auctions</option>
             </select>
           </div>
+
+          <div class="col-4 col-md-2">
+            <button type="submit" class="btn btn-primary w-100 search-button">
+              Search
+            </button>
+          </div>
         </div>
-      </div>
+      </form>
 
       <section aria-label="Auction listings">
         <p id="listings-message" role="status"></p>
@@ -126,6 +127,17 @@
           id="listings"
           class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
         ></div>
+
+        <div class="text-center mt-4">
+          <button
+            id="load-more"
+            type="button"
+            class="btn btn-primary px-4 py-3"
+            hidden
+          >
+            Load more
+          </button>
+        </div>
       </section>
     </main>
   </body>
