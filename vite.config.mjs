@@ -1,5 +1,14 @@
 import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   base: "/semester-project2/",
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        listing: fileURLToPath(new URL("./listing.html", import.meta.url)),
+      },
+    },
+  },
 });

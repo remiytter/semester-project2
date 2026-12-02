@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore student auctions and bid on items with virtual credits."
+    />
+    <title>Listing details | StudentAuction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body>
+    <a
+      class="visually-hidden-focusable d-inline-block p-3"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-3 px-lg-4">
+          <a class="navbar-brand" href="%BASE_URL%">
+            Student<span>Auction</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-navigation"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="main-navigation">
+            <ul class="navbar-nav ms-auto gap-lg-4">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="%BASE_URL%"
+                >
+                  Browse auctions
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%faq.html">
+                  FAQ
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%login.html">
+                  Log in
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%register.html">
+                  Register
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-container" tabindex="-1">
+      <a href="%BASE_URL%" class="d-inline-block mb-4">
+        Back to auctions
+      </a>
+
+      <h1 id="listing-title" class="page-title">Listing details</h1>
+
+      <p id="listing-message" role="status"></p>
+
+      <div id="listing-details" hidden>
+        <div class="row g-4 g-lg-5">
+          <div class="col-12 col-lg-6">
+            <div id="listing-gallery" class="listing-gallery"></div>
+
+            <div
+              id="gallery-controls"
+              class="d-flex flex-wrap gap-2 mt-3"
+              role="group"
+              aria-label="Choose auction image"
+            ></div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <p class="text-secondary">
+              Seller: <span id="listing-seller"></span>
+            </p>
+
+            <h2 class="h4">Description</h2>
+            <p id="listing-description" class="detail-description"></p>
+
+            <h2 class="h4 mt-4">Deadline</h2>
+            <p id="listing-deadline"></p>
+
+            <h2 class="h4 mt-4">Highest bid</h2>
+            <p id="listing-price" class="listing-bid"></p>
+
+            <p id="bidding-message" class="mt-4"></p>
+          </div>
+        </div>
+
+        <section class="mt-5" aria-labelledby="bid-history-heading">
+          <h2 id="bid-history-heading" class="h4">Bid history</h2>
+
+          <p id="bid-history-message"></p>
+
+          <div id="bid-table-wrapper" class="table-responsive" hidden>
+            <table class="table">
+              <caption class="visually-hidden">
+                Bids on this auction, newest first
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Bidder</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody id="bid-history"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

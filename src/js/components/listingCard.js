@@ -10,7 +10,7 @@ export function createListingCard(listing) {
 
       <div class="card-body d-flex flex-column">
         <h2 class="card-title">
-          <a class="listing-link"></a>
+          <a class="listing-link stretched-link"></a>
         </h2>
 
         <p class="listing-description"></p>

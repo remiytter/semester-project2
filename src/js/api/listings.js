@@ -32,3 +32,25 @@ export async function getListings({
 
   return await response.json();
 }
+
+export async function getListing(id) {
+  const params = new URLSearchParams({
+    _seller: "true",
+    _bids: "true",
+  });
+
+  const response = await fetch(
+    `${listingsUrl}/${encodeURIComponent(id)}?${params}`,
+  );
+
+  if (response.status === 404) {
+    throw new Error("This auction could not be found.");
+  }
+
+  if (!response.ok) {
+    throw new Error("Could not load this auction. Please try again.");
+  }
+
+  const result = await response.json();
+  return result.data;
+}
