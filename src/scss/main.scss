@@ -213,3 +213,11 @@ button:focus-visible {
     box-shadow: 0 0 0 2px #2023D8;
   }
 }
+
+.auth-container {
+  max-width: 440px;
+}
+
+.auth-container .form-text {
+  color: #5D5C76;
+}

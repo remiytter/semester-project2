@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         listing: fileURLToPath(new URL("./listing.html", import.meta.url)),
+        register: fileURLToPath(new URL("./register.html", import.meta.url)),
       },
     },
   },

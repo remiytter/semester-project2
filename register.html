@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore student auctions and bid on items with virtual credits."
+    />
+    <title>Register | StudentAuction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body>
+    <a
+      class="visually-hidden-focusable d-inline-block p-3"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-3 px-lg-4">
+          <a class="navbar-brand" href="%BASE_URL%">
+            Student<span>Auction</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-navigation"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="main-navigation">
+            <ul class="navbar-nav ms-auto gap-lg-4">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="%BASE_URL%"
+                >
+                  Browse auctions
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%faq.html">
+                  FAQ
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%login.html">
+                  Log in
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a 
+                  class="nav-link" 
+                  href="%BASE_URL%register.html"
+                  aria-current="page"
+                  >
+                  Register
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-container" tabindex="-1">
+      <div class="auth-container mx-auto">
+        <h1 class="page-title text-center">Create an account</h1>
+
+        <p class="text-center mb-4">
+          Join StudentAuction with your Noroff student email.
+        </p>
+
+        <p id="register-message" role="status" tabindex="-1"></p>
+
+        <form id="register-form">
+          <div class="mb-3">
+            <label for="register-name" class="form-label">
+              Username
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="register-name"
+              name="name"
+              autocomplete="username"
+              pattern="[a-zA-Z0-9_]+"
+              title="Use letters A–Z, numbers and underscores only."
+              aria-describedby="username-help"
+              required
+            />
+            <div id="username-help" class="form-text">
+              Use letters A–Z, numbers and underscores. No spaces.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="register-email" class="form-label">
+              Email address
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="register-email"
+              name="email"
+              autocomplete="email"
+              aria-describedby="email-help"
+              required
+            />
+            <div id="email-help" class="form-text">
+              Use your @stud.noroff.no email address.
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="register-password" class="form-label">
+              Password
+            </label>
+            <input
+              type="password"
+              class="form-control"
+              id="register-password"
+              name="password"
+              autocomplete="new-password"
+              minlength="8"
+              aria-describedby="password-help"
+              required
+            />
+            <div id="password-help" class="form-text">
+              Your password must contain at least 8 characters.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2">
+            Create account
+          </button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
