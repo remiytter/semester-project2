@@ -70,13 +70,13 @@
                 </a>
               </li>
 
-              <li class="nav-item">
+              <li class="nav-item" data-guest>
                 <a class="nav-link" href="%BASE_URL%login.html">
                   Log in
                 </a>
               </li>
 
-              <li class="nav-item">
+              <li class="nav-item" data-guest>
                 <a 
                   class="nav-link" 
                   href="%BASE_URL%register.html"
@@ -84,6 +84,16 @@
                   >
                   Register
                 </a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <span id="nav-username" class="navbar-text"></span>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <button id="logout-button" type="button" class="btn btn-outline-primary">
+                  Log out
+                </button>
               </li>
             </ul>
           </div>
@@ -163,6 +173,10 @@
             Create account
           </button>
         </form>
+        <p class="text-center mt-4">
+          Already have an account?
+          <a href="%BASE_URL%login.html">Log in</a>
+        </p>
       </div>
     </main>
   </body>

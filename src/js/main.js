@@ -4,6 +4,11 @@ import "bootstrap";
 import { loadListings } from "./pages/home.js";
 import { loadListing } from "./pages/listing.js";
 import { initRegister } from "./pages/register.js";
+import { initLogin } from "./pages/login.js";
+import { initAuthNavigation } from "./components/authNavigation.js";
+import { getSession } from "./storage/session.js";
+
+initAuthNavigation();
 
 if (document.querySelector("#listings")) {
   loadListings();
@@ -13,6 +18,15 @@ if (document.querySelector("#listing-details")) {
   loadListing();
 }
 
-if (document.querySelector("#register-form")) {
-  initRegister();
+const isRegisterPage = document.querySelector("#register-form");
+const isLoginPage = document.querySelector("#login-form");
+
+if (isRegisterPage || isLoginPage) {
+  if (getSession()) {
+    window.location.replace(import.meta.env.BASE_URL);
+  } else if (isRegisterPage) {
+    initRegister();
+  } else {
+    initLogin();
+  }
 }

@@ -1,4 +1,5 @@
 import { getListing } from "../api/listings.js";
+import { getSession } from "../storage/session.js";
 
 function formatDate(value) {
   const date = new Date(value);
@@ -162,12 +163,17 @@ export async function loadListing() {
         ? `${highestBid.toLocaleString("en-GB")} credits`
         : "No bids yet";
 
-    document.querySelector("#bidding-message").textContent =
-      !hasDeadline
-        ? "Bidding is unavailable."
-        : hasEnded
-          ? "This auction has ended."
-          : "You must be logged in to place a bid.";
+    const biddingMessage = document.querySelector("#bidding-message");
+
+    if (!hasDeadline) {
+      biddingMessage.textContent = "Bidding is unavailable.";
+    } else if (hasEnded) {
+      biddingMessage.textContent = "This auction has ended.";
+    } else if (!getSession()) {
+      biddingMessage.textContent = "You must be logged in to place a bid.";
+    } else {
+      biddingMessage.textContent = "";
+    }
 
     renderGallery(listing.media, title);
     renderBidHistory(bids);

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore student auctions and bid on items with virtual credits."
+    />
+    <title>Log in | StudentAuction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body>
+    <a
+      class="visually-hidden-focusable d-inline-block p-3"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-3 px-lg-4">
+          <a class="navbar-brand" href="%BASE_URL%">
+            Student<span>Auction</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-navigation"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="main-navigation">
+            <ul class="navbar-nav ms-auto gap-lg-4">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="%BASE_URL%"
+                >
+                  Browse auctions
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%faq.html">
+                  FAQ
+                </a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a 
+                class="nav-link" 
+                href="%BASE_URL%login.html"
+                aria-current="page"
+                >
+                  Log in
+                </a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a 
+                  class="nav-link" 
+                  href="%BASE_URL%register.html"
+                  >
+                  Register
+                </a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <span id="nav-username" class="navbar-text"></span>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <button id="logout-button" type="button" class="btn btn-outline-primary">
+                  Log out
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-container" tabindex="-1">
+      <div class="auth-container mx-auto">
+        <h1 class="page-title text-center">Log in</h1>
+
+        <p id="login-message" role="status" tabindex="-1"></p>
+
+        <form id="login-form">
+          <div class="mb-3">
+            <label for="login-email" class="form-label">
+              Email address
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="login-email"
+              name="email"
+              autocomplete="username"
+              aria-describedby="login-email-help"
+              required
+            />
+            <div id="login-email-help" class="form-text">
+              Use your @stud.noroff.no email address.
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="login-password" class="form-label">
+              Password
+            </label>
+            <input
+              type="password"
+              class="form-control"
+              id="login-password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2">
+            Log in
+          </button>
+        </form>
+
+        <p class="text-center mt-4">
+          Don't have an account?
+          <a href="%BASE_URL%register.html">Register</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
