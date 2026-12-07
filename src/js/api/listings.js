@@ -1,3 +1,5 @@
+import { authenticatedRequest } from "./request.js";
+
 const listingsUrl = "https://v2.api.noroff.dev/auction/listings";
 
 export async function getListings({
@@ -53,4 +55,11 @@ export async function getListing(id) {
 
   const result = await response.json();
   return result.data;
+}
+
+export function createListing(listing) {
+  return authenticatedRequest("/auction/listings", {
+    method: "POST",
+    body: listing,
+  });
 }

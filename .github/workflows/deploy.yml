@@ -37,6 +37,7 @@ jobs:
 
       - name: Build website
         run: npm run build
+        env: VITE_NOROFF_API_KEY: ${{ secrets.VITE_NOROFF_API_KEY }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

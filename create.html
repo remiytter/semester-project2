@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore student auctions and bid on items with virtual credits."
+    />
+    <title>Create auction | StudentAuction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body>
+    <a
+      class="visually-hidden-focusable d-inline-block p-3"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-3 px-lg-4">
+          <a class="navbar-brand" href="%BASE_URL%">
+            Student<span>Auction</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-navigation"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="main-navigation">
+            <ul class="navbar-nav ms-auto gap-lg-4">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="%BASE_URL%"
+                >
+                  Browse auctions
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%faq.html">
+                  FAQ
+                </a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a class="nav-link" href="%BASE_URL%login.html">Log in</a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a class="nav-link" href="%BASE_URL%register.html">Register</a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <a class="nav-link" 
+                href="%BASE_URL%create.html"
+                aria-current="page"
+                >
+                  Create auction
+                </a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <span id="nav-username" class="navbar-text"></span>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <button id="logout-button" type="button" class="btn btn-outline-primary">
+                  Log out
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-container" tabindex="-1">
+      <div class="listing-form-container mx-auto">
+        <h1 class="page-title text-center">Create auction</h1>
+
+        <p id="create-message" role="status" tabindex="-1"></p>
+
+        <p id="create-login" hidden>
+          <a href="%BASE_URL%login.html">Log in to create an auction</a>
+        </p>
+
+        <form id="create-form" hidden>
+          <div class="mb-3">
+            <label for="create-title" class="form-label">Title</label>
+            <input
+              type="text"
+              class="form-control"
+              id="create-title"
+              name="title"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="create-description" class="form-label">
+              Description
+            </label>
+            <textarea
+              class="form-control"
+              id="create-description"
+              name="description"
+              rows="5"
+            ></textarea>
+          </div>
+
+          <div class="mb-4">
+            <label for="create-deadline" class="form-label">Deadline</label>
+            <input
+              type="datetime-local"
+              class="form-control"
+              id="create-deadline"
+              name="endsAt"
+              aria-describedby="deadline-help"
+              required
+            />
+            <div id="deadline-help" class="form-text">
+              Choose a future date and time in your local time zone.
+            </div>
+          </div>
+
+          <fieldset class="mb-4">
+            <legend class="h5">Images (optional)</legend>
+
+            <p class="form-text">
+              Add direct links to publicly accessible images.
+            </p>
+
+            <div id="image-fields"></div>
+
+            <button
+              id="add-image"
+              type="button"
+              class="btn btn-outline-primary"
+            >
+              Add image
+            </button>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary w-100 py-2">
+            Create auction
+          </button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

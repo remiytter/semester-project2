@@ -7,6 +7,7 @@ import { initRegister } from "./pages/register.js";
 import { initLogin } from "./pages/login.js";
 import { initAuthNavigation } from "./components/authNavigation.js";
 import { getSession } from "./storage/session.js";
+import { initCreateListing } from "./pages/create.js";
 
 initAuthNavigation();
 
@@ -29,4 +30,8 @@ if (isRegisterPage || isLoginPage) {
   } else {
     initLogin();
   }
+}
+
+if (document.querySelector("#create-form")) {
+  initCreateListing();
 }
