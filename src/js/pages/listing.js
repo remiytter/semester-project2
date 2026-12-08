@@ -1,5 +1,6 @@
 import { getListing } from "../api/listings.js";
 import { getSession } from "../storage/session.js";
+import { initOwnerActions } from "../components/ownerActions.js";
 
 function formatDate(value) {
   const date = new Date(value);
@@ -177,6 +178,7 @@ export async function loadListing() {
 
     renderGallery(listing.media, title);
     renderBidHistory(bids);
+    initOwnerActions(listing);
 
     details.hidden = false;
     message.textContent = "";

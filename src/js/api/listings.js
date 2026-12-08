@@ -63,3 +63,22 @@ export function createListing(listing) {
     body: listing,
   });
 }
+
+export function updateListing(id, listing) {
+  return authenticatedRequest(
+    `/auction/listings/${encodeURIComponent(id)}`,
+    {
+      method: "PUT",
+      body: listing,
+    },
+  );
+}
+
+export function deleteListing(id) {
+  return authenticatedRequest(
+    `/auction/listings/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+    },
+  );
+}
