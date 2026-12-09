@@ -135,7 +135,43 @@
             <h2 class="h4 mt-4">Highest bid</h2>
             <p id="listing-price" class="listing-bid"></p>
 
-            <p id="bidding-message" class="mt-4"></p>
+            <p
+              id="bidding-message"
+              class="mt-4"
+              role="status"
+              tabindex="-1"
+            ></p>
+
+            <p id="bid-login" hidden>
+              <a href="%BASE_URL%login.html">Log in to place a bid</a>
+            </p>
+
+            <form id="bid-form" class="mt-3" hidden>
+              <div class="mb-3">
+                <label for="bid-amount" class="form-label">
+                  Your bid in credits
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="bid-amount"
+                  name="amount"
+                  min="1"
+                  step="1"
+                  aria-describedby="bid-help"
+                  required
+                />
+                <div id="bid-help" class="form-text"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Place bid
+              </button>
+            </form>
+
+            <p id="bid-refresh" class="mt-3" hidden>
+              <a id="bid-refresh-link">Refresh auction</a>
+            </p>
 
             <div id="owner-actions" class="mt-4" hidden>
               <div class="d-flex flex-wrap gap-3">

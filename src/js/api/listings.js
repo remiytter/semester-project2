@@ -82,3 +82,13 @@ export function deleteListing(id) {
     },
   );
 }
+
+export function placeBid(id, amount) {
+  return authenticatedRequest(
+    `/auction/listings/${encodeURIComponent(id)}/bids`,
+    {
+      method: "POST",
+      body: { amount },
+    },
+  );
+}
