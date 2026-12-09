@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore student auctions and bid on items with virtual credits."
+    />
+    <title>My profile | StudentAuction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body>
+    <a
+      class="visually-hidden-focusable d-inline-block p-3"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-3 px-lg-4">
+          <a class="navbar-brand" href="%BASE_URL%">
+            Student<span>Auction</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-navigation"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="main-navigation">
+            <ul class="navbar-nav ms-auto gap-lg-4">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="%BASE_URL%"
+                >
+                  Browse auctions
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="%BASE_URL%faq.html">
+                  FAQ
+                </a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a class="nav-link" href="%BASE_URL%login.html">Log in</a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a class="nav-link" href="%BASE_URL%register.html">Register</a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <a class="nav-link" href="%BASE_URL%create.html">
+                  Create auction
+                </a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <a class="nav-link" href="%BASE_URL%profile.html">
+                  My profile
+                </a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <span id="nav-username" class="navbar-text"></span>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <button id="logout-button" type="button" class="btn btn-outline-primary">
+                  Log out
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-container" tabindex="-1">
+      <h1 class="page-title">My profile</h1>
+
+      <p id="profile-message" role="status" tabindex="-1"></p>
+
+      <p id="profile-login" hidden>
+        <a href="%BASE_URL%login.html">Log in to view your profile</a>
+      </p>
+
+      <div id="profile-content" hidden>
+        <section class="profile-card mb-5" aria-labelledby="profile-name">
+          <div id="profile-banner" class="profile-banner"></div>
+
+          <div class="p-4">
+            <div class="d-flex flex-wrap align-items-center gap-4 mb-3">
+              <div id="profile-avatar" class="profile-avatar"></div>
+
+              <div>
+                <h2 id="profile-name" class="h4"></h2>
+                <p class="mb-0">
+                  Available credits:
+                  <strong id="profile-credits"></strong>
+                </p>
+              </div>
+            </div>
+
+            <p id="profile-bio" class="detail-description mb-0"></p>
+          </div>
+        </section>
+
+        <section class="mb-5" aria-labelledby="my-listings-heading">
+          <h2 id="my-listings-heading" class="h4">My auctions</h2>
+
+          <p id="my-listings-message" role="status"></p>
+
+          <div
+            id="my-listings"
+            class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+          ></div>
+
+          <div class="text-center mt-4">
+            <button
+              id="my-listings-more"
+              type="button"
+              class="btn btn-primary"
+              hidden
+            >
+              Load more auctions
+            </button>
+          </div>
+        </section>
+
+        <section aria-labelledby="my-bids-heading">
+          <h2 id="my-bids-heading" class="h4">Auctions I've bid on</h2>
+
+          <p id="my-bids-message" role="status"></p>
+
+          <div
+            id="my-bids"
+            class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+          ></div>
+
+          <div class="text-center mt-4">
+            <button
+              id="my-bids-more"
+              type="button"
+              class="btn btn-primary"
+              hidden
+            >
+              Load more bids
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

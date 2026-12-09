@@ -4,7 +4,7 @@ const apiUrl = "https://v2.api.noroff.dev";
 
 export async function authenticatedRequest(
   path,
-  { method = "GET", body } = {},
+  { method = "GET", body, includeMeta = false } = {},
 ) {
   const session = getSession();
 
@@ -61,5 +61,5 @@ export async function authenticatedRequest(
     throw error;
   }
 
-  return result.data;
+  return includeMeta ? result : result.data;
 }

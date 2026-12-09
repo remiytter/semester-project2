@@ -12,6 +12,7 @@ export default defineConfig({
         login: fileURLToPath(new URL("./login.html", import.meta.url)),
         create: fileURLToPath(new URL("./create.html", import.meta.url)),
         edit: fileURLToPath(new URL("./edit.html", import.meta.url)),
+        profile: fileURLToPath(new URL("./profile.html", import.meta.url)),
       },
     },
   },

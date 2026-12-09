@@ -9,6 +9,7 @@ import { initAuthNavigation } from "./components/authNavigation.js";
 import { getSession } from "./storage/session.js";
 import { initCreateListing } from "./pages/create.js";
 import { initEditListing } from "./pages/edit.js";
+import { loadProfile } from "./pages/profile.js";
 
 initAuthNavigation();
 
@@ -39,4 +40,8 @@ if (document.querySelector("#create-form")) {
 
 if (document.querySelector("#edit-form")) {
   initEditListing();
+}
+
+if (document.querySelector("#profile-content")) {
+  loadProfile();
 }
