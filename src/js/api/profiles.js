@@ -37,3 +37,13 @@ export function getProfileBids(name, page = 1) {
     { includeMeta: true },
   );
 }
+
+export function updateProfile(name, profile) {
+  return authenticatedRequest(
+    `${profilesPath}/${encodeURIComponent(name)}`,
+    {
+      method: "PUT",
+      body: profile,
+    },
+  );
+}

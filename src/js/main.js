@@ -10,6 +10,7 @@ import { getSession } from "./storage/session.js";
 import { initCreateListing } from "./pages/create.js";
 import { initEditListing } from "./pages/edit.js";
 import { loadProfile } from "./pages/profile.js";
+import { initEditProfile } from "./pages/editProfile.js";
 
 initAuthNavigation();
 
@@ -44,4 +45,8 @@ if (document.querySelector("#edit-form")) {
 
 if (document.querySelector("#profile-content")) {
   loadProfile();
+}
+
+if (document.querySelector("#edit-profile-form")) {
+  initEditProfile();
 }
