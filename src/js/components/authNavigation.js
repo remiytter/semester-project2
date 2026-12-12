@@ -20,9 +20,7 @@ export function initAuthNavigation() {
   const logoutButton = document.querySelector("#logout-button");
 
   if (username) {
-    username.textContent = session
-      ? `Signed in as ${session.name}`
-      : "";
+    username.textContent = session ? session.name : "";
   }
 
   if (logoutButton) {

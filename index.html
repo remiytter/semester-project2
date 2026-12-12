@@ -54,7 +54,7 @@
           </button>
 
           <div class="collapse navbar-collapse" id="main-navigation">
-            <ul class="navbar-nav ms-auto gap-lg-4">
+            <ul class="navbar-nav ms-auto gap-lg-4 align-items-lg-center">
               <li class="nav-item">
                 <a
                   class="nav-link active"
@@ -91,15 +91,15 @@
                 </a>
               </li>
 
-              <li class="nav-item" data-member hidden>
-                <span id="nav-username" class="navbar-text"></span>
-              </li>
+              <li data-member hidden>
+                <div class="nav-account">
+                  <span id="nav-username" class="nav-account__name"></span>
 
-              <li class="nav-item" data-member hidden>
-                <span class="navbar-text">
-                  Credits:
-                  <strong id="nav-credits" role="status">Loading...</strong>
-                </span>
+                  <span class="nav-account__credits">
+                    Credits:
+                    <strong id="nav-credits" role="status">Loading...</strong>
+                  </span>
+                </div>
               </li>
 
               <li class="nav-item" data-member hidden>
@@ -114,7 +114,11 @@
     </header>
 
     <main id="main-content" class="page-container" tabindex="-1">
-      <h1 class="page-title text-center">Explore auctions</h1>
+      <h1 class="page-title text-center mb-2">Explore auctions</h1>
+
+      <p class="homepage-intro text-center mb-4">
+        Buy and sell with fellow students using virtual credits.
+      </p>
 
       <form id="search-form" class="auction-controls mx-auto mb-5">
         <div class="row g-3 align-items-end">

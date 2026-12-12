@@ -1,7 +1,7 @@
 @use "bootstrap/scss/bootstrap" with (
   $primary: #2023d8,
   $secondary: #5d5c76,
-  $body-bg: #d9d9d9,
+  $body-bg: #FFFFFF,
   $body-color: #090660,
   $font-family-sans-serif: ("Inter", sans-serif),
   $border-radius: 0.5rem,
@@ -99,9 +99,31 @@ button:focus-visible {
   }
 }
 
+.homepage-intro {
+  max-width: 36rem;
+  margin-inline: auto;
+  color: #5D5C76;
+  line-height: 1.6;
+}
+
 .listing-card {
   overflow: hidden;
-  border-color: #090660;
+  border: 1px solid #D9D9D9;
+  border-radius: 0.75rem;
+
+  &:hover {
+    border-color: #5D5C76;
+  }
+
+  &:focus-within {
+    border-color: #2023D8;
+    outline: 2px solid #2023D8;
+    outline-offset: 3px;
+  }
+
+  .card-body {
+    padding: 1.25rem;
+  }
 }
 
 .listing-media {
@@ -110,8 +132,17 @@ button:focus-visible {
   justify-content: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: #FFFFFF;
-  border-bottom: 1px solid #090660;
+  background-color: #D9D9D9;
+}
+
+.listing-card__footer {
+  padding-top: 1rem;
+  border-top: 1px solid #D9D9D9;
+}
+
+.image-placeholder__icon {
+  display: block;
+  margin: 0 auto 0.75rem;
 }
 
 .listing-image {
@@ -185,13 +216,29 @@ button:focus-visible {
 }
 
 .gallery-button {
-  min-width: 44px;
-  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid #D9D9D9;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: #090660;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  &:hover {
+    background-color: #B1B2EF;
+    border-color: #B1B2EF;
+    color: #090660;
+  }
 
   &[aria-pressed="true"] {
-    color: #FFFFFF;
     background-color: #2023D8;
     border-color: #2023D8;
+    color: #FFFFFF;
   }
 }
 
@@ -287,4 +334,110 @@ button:focus-visible {
 
 #profile-name {
   overflow-wrap: anywhere;
+}
+
+.nav-account {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.6rem 1rem;
+  background-color: rgba(#FFFFFF, 0.2);
+  border: 1px solid rgba(#090660, 0.15);
+  border-radius: 0.5rem;
+}
+
+.nav-account__name {
+  color: #090660;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nav-account__credits {
+  color: #090660;
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  strong {
+    color: #090660;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 992px) {
+  .site-header .navbar-nav {
+    padding-block: 0.75rem;
+  }
+
+  .nav-account {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+#bid-table-wrapper {
+  overflow: auto;
+  border: 1px solid #D9D9D9;
+  border-radius: 0.75rem;
+
+  .table {
+    --bs-table-color: #090660;
+    --bs-table-bg: #FFFFFF;
+    --bs-table-border-color: #D9D9D9;
+
+    margin-bottom: 0;
+  }
+
+  thead th {
+    padding: 1rem;
+    background-color: rgba(#B1B2EF, 0.25);
+    color: #090660;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+#bid-history {
+  td {
+    padding: 1rem;
+    vertical-align: middle;
+  }
+
+  td:first-child {
+    font-weight: 600;
+  }
+
+  td:nth-child(2) {
+    color: #2023D8;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  td:last-child {
+    color: #5D5C76;
+    font-size: 0.875rem;
+  }
+
+  tr:first-child {
+    --bs-table-bg: rgba(#B1B2EF, 0.12);
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.auction-countdown {
+  color: #090660;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &.is-ended {
+    color: #5D5C76;
+    font-weight: 400;
+  }
 }

@@ -54,7 +54,7 @@
           </button>
 
           <div class="collapse navbar-collapse" id="main-navigation">
-            <ul class="navbar-nav ms-auto gap-lg-4">
+            <ul class="navbar-nav ms-auto gap-lg-4 align-items-lg-center">
               <li class="nav-item">
                 <a
                   class="nav-link active"
@@ -90,15 +90,15 @@
                 </a>
               </li>
 
-              <li class="nav-item" data-member hidden>
-                <span id="nav-username" class="navbar-text"></span>
-              </li>
+              <li data-member hidden>
+                <div class="nav-account">
+                  <span id="nav-username" class="nav-account__name"></span>
 
-              <li class="nav-item" data-member hidden>
-                <span class="navbar-text">
-                  Credits:
-                  <strong id="nav-credits" role="status">Loading...</strong>
-                </span>
+                  <span class="nav-account__credits">
+                    Credits:
+                    <strong id="nav-credits" role="status">Loading...</strong>
+                  </span>
+                </div>
               </li>
 
               <li class="nav-item" data-member hidden>
@@ -142,7 +142,7 @@
             <h2 class="h4">Description</h2>
             <p id="listing-description" class="detail-description"></p>
 
-            <h2 class="h4 mt-4">Deadline</h2>
+            <h2 class="h4 mt-4">Time left</h2>
             <p id="listing-deadline"></p>
 
             <h2 class="h4 mt-4">Highest bid</h2>
@@ -225,7 +225,7 @@
                 <tr>
                   <th scope="col">Bidder</th>
                   <th scope="col">Amount</th>
-                  <th scope="col">Date</th>
+                  <th scope="col">Placed</th>
                 </tr>
               </thead>
               <tbody id="bid-history"></tbody>

@@ -1,19 +1,7 @@
 import { getListing } from "../api/listings.js";
 import { initOwnerActions } from "../components/ownerActions.js";
 import { initBidding } from "../components/bidding.js";
-
-function formatDate(value) {
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Date unavailable";
-  }
-
-  return date.toLocaleString("en-GB", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
-}
+import { setCountdown, setRelativeTime } from "../utils/time.js";
 
 function renderGallery(media, title) {
   const gallery = document.querySelector("#listing-gallery");
@@ -90,7 +78,8 @@ function renderBidHistory(bids) {
     return;
   }
 
-  message.textContent = `${bids.length} bid${bids.length === 1 ? "" : "s"}`;
+  message.textContent =
+    `${bids.length} bid${bids.length === 1 ? "" : "s"}`;
 
   const sortedBids = [...bids].sort(
     (a, b) => new Date(b.created) - new Date(a.created),
@@ -99,18 +88,17 @@ function renderBidHistory(bids) {
   sortedBids.forEach((bid) => {
     const row = document.createElement("tr");
 
-    const values = [
-      bid.bidder?.name || "Unknown bidder",
-      `${bid.amount.toLocaleString("en-GB")} credits`,
-      formatDate(bid.created),
-    ];
+    const bidderCell = document.createElement("td");
+    bidderCell.textContent = bid.bidder?.name || "Unknown bidder";
 
-    values.forEach((value) => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.append(cell);
-    });
+    const amountCell = document.createElement("td");
+    amountCell.textContent =
+      `${bid.amount.toLocaleString("en-GB")} credits`;
 
+    const dateCell = document.createElement("td");
+    setRelativeTime(dateCell, bid.created);
+
+    row.append(bidderCell, amountCell, dateCell);
     tableBody.append(row);
   });
 }
@@ -145,14 +133,10 @@ export async function loadListing() {
     document.querySelector("#listing-description").textContent =
       listing.description || "No description provided.";
 
-    const endTime = new Date(listing.endsAt).getTime();
-    const hasDeadline = Number.isFinite(endTime);
-    const hasEnded = hasDeadline && endTime <= Date.now();
-
-    document.querySelector("#listing-deadline").textContent =
-      hasDeadline
-        ? `${hasEnded ? "Ended" : "Ends"}: ${formatDate(listing.endsAt)}`
-        : "Deadline unavailable";
+    setCountdown(
+      document.querySelector("#listing-deadline"),
+      listing.endsAt,
+    );
 
     const highestBid = bids.reduce(
       (highest, bid) => Math.max(highest, bid.amount),

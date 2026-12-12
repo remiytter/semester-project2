@@ -1,3 +1,5 @@
+import { setCountdown } from "../utils/time.js";
+
 export function createListingCard(listing) {
   const column = document.createElement("div");
   column.className = "col";
@@ -5,7 +7,28 @@ export function createListingCard(listing) {
   column.innerHTML = `
     <article class="card listing-card h-100">
       <div class="listing-media">
-        <span class="image-placeholder">No image available</span>
+        <span class="image-placeholder">
+          <svg
+            class="image-placeholder__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 21"></path>
+          </svg>
+
+          No image available
+        </span>
       </div>
 
       <div class="card-body d-flex flex-column">
@@ -15,10 +38,10 @@ export function createListingCard(listing) {
 
         <p class="listing-description"></p>
 
-        <div class="mt-auto">
-          <p class="listing-deadline mb-2"></p>
+        <div class="listing-card__footer mt-auto">
           <p class="small text-secondary mb-1">Current bid</p>
-          <p class="listing-bid mb-0"></p>
+          <p class="listing-bid mb-3"></p>
+          <p class="listing-deadline mb-0"></p>
         </div>
       </div>
     </article>
@@ -35,19 +58,10 @@ export function createListingCard(listing) {
   column.querySelector(".listing-description").textContent =
     listing.description || "No description provided.";
 
-  const endDate = new Date(listing.endsAt);
-  const deadline = column.querySelector(".listing-deadline");
-
-  if (Number.isNaN(endDate.getTime())) {
-    deadline.textContent = "Deadline unavailable";
-  } else if (endDate.getTime() <= Date.now()) {
-    deadline.textContent = "Auction ended";
-  } else {
-    deadline.textContent = `Ends: ${endDate.toLocaleString("en-GB", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    })}`;
-  }
+  setCountdown(
+    column.querySelector(".listing-deadline"),
+    listing.endsAt,
+  );
 
   const bids = listing.bids || [];
   const highestBid = bids.reduce(
