@@ -441,3 +441,56 @@ button:focus-visible {
     font-weight: 400;
   }
 }
+
+.faq-container {
+  max-width: 760px;
+}
+
+.faq-intro {
+  color: #5D5C76;
+  line-height: 1.6;
+}
+
+.faq-list {
+  border-top: 1px solid #D9D9D9;
+}
+
+.faq-item {
+  border-bottom: 1px solid #D9D9D9;
+
+  summary {
+    padding: 1.25rem 0.75rem;
+    color: #090660;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    border-radius: 0.25rem;
+
+    &::marker {
+      color: #2023D8;
+    }
+
+    &:hover {
+      background-color: rgba(#B1B2EF, 0.15);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #090660;
+      outline-offset: 3px;
+    }
+  }
+
+  &[open] summary {
+    color: #2023D8;
+  }
+}
+
+.faq-answer {
+  padding: 0 0.75rem 1.25rem;
+  color: #090660;
+  line-height: 1.7;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}

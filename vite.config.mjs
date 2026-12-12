@@ -14,6 +14,7 @@ export default defineConfig({
         edit: fileURLToPath(new URL("./edit.html", import.meta.url)),
         profile: fileURLToPath(new URL("./profile.html", import.meta.url)),
         editProfile: fileURLToPath(new URL("./edit-profile.html", import.meta.url)),
+        faq: fileURLToPath(new URL("./faq.html", import.meta.url)),
       },
     },
   },

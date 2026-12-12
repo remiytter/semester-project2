@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore student auctions and bid on items with virtual credits."
+    />
+    <title>FAQ | StudentAuction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body>
+    <a
+      class="visually-hidden-focusable d-inline-block p-3"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-lg"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-3 px-lg-4">
+          <a class="navbar-brand" href="%BASE_URL%">
+            Student<span>Auction</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-navigation"
+            aria-controls="main-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="main-navigation">
+            <ul class="navbar-nav ms-auto gap-lg-4 align-items-lg-center">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="%BASE_URL%"
+                >
+                  Browse auctions
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a 
+                class="nav-link" 
+                href="%BASE_URL%faq.html"
+                aria-current="page"
+                >
+                  FAQ
+                </a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a class="nav-link" href="%BASE_URL%login.html">Log in</a>
+              </li>
+
+              <li class="nav-item" data-guest>
+                <a class="nav-link" href="%BASE_URL%register.html">Register</a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <a class="nav-link" href="%BASE_URL%create.html">
+                  Create auction
+                </a>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <a class="nav-link" href="%BASE_URL%profile.html">
+                  My profile
+                </a>
+              </li>
+
+              <li data-member hidden>
+                <div class="nav-account">
+                  <span id="nav-username" class="nav-account__name"></span>
+
+                  <span class="nav-account__credits">
+                    Credits:
+                    <strong id="nav-credits" role="status">Loading...</strong>
+                  </span>
+                </div>
+              </li>
+
+              <li class="nav-item" data-member hidden>
+                <button id="logout-button" type="button" class="btn btn-outline-primary">
+                  Log out
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-container" tabindex="-1">
+      <div class="faq-container mx-auto">
+        <h1 class="page-title mb-2">Frequently asked questions</h1>
+
+        <p class="faq-intro mb-4">
+          Everything you need to get started with StudentAuction.
+        </p>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Who can use StudentAuction?</summary>
+
+            <div class="faq-answer">
+              <p>
+                Anyone can browse and search auctions, view listing
+                details and read bid history.
+              </p>
+
+              <p>
+                To create listings or place bids, you need an account
+                registered with an email address ending in
+                <strong>@stud.noroff.no</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What are credits?</summary>
+
+            <div class="faq-answer">
+              <p>
+                Credits are the virtual currency used to place bids
+                on StudentAuction. They are not real money.
+              </p>
+
+              <p>
+                Your available balance appears in the navigation
+                when you are logged in. You can also view it on
+                your profile.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I place a bid?</summary>
+
+            <div class="faq-answer">
+              <p>
+                Log in and open an active auction. Enter your bid
+                in the bidding form and select “Place bid”.
+              </p>
+
+              <p>
+                Your bid must meet the minimum amount shown and
+                cannot exceed your available credits. You cannot
+                bid on your own listings or on auctions that
+                have ended.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I create an auction?</summary>
+
+            <div class="faq-answer">
+              <p>
+                When logged in, select “Create auction” in the
+                navigation. Enter a title, choose a future deadline
+                and add a description and images.
+              </p>
+
+              <p>
+                Add images using publicly accessible image URLs.
+                Include descriptive alternative text to help
+                people understand what each image shows.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I edit or delete my auction?</summary>
+
+            <div class="faq-answer">
+              <p>
+                Yes. Open your own listing while logged in to
+                find the edit and delete buttons.
+              </p>
+
+              <p>
+                You can update the title, description and images.
+                The auction deadline cannot be changed after
+                creation. Deleting a listing requires confirmation.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where can I manage my profile?</summary>
+
+            <div class="faq-answer">
+              <p>
+                Select “My profile” in the navigation. Your profile
+                shows your credit balance, listings you have
+                created and listings you have bid on.
+              </p>
+
+              <p>
+                Use the profile editing option to update your bio,
+                avatar and profile banner.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <a class="btn btn-primary mt-4" href="%BASE_URL%">
+          Browse auctions
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
